@@ -33,4 +33,4 @@ python main.py -i data/input.txt --mode stats
 - `stats` — статистика (кол-во, уникальные, min/max/avg длина)
 
 ## Репозиторий
-https://github.com/ТВОЙ_ЛОГИН/recipes-cli
+https://github.com/Radi4ntNi/recipes-cli
