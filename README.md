@@ -16,8 +16,6 @@ CLI-утилита для обработки списка ингредиенто
 ```
 recipes-cli/
 ├── README.md
-├── LICENSE
-├── requirements.txt
 ├── .gitignore
 ├── main.py
 ├── data/
