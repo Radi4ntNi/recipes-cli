@@ -1,15 +1,18 @@
-"""Декораторы."""
+﻿"""Декораторы."""
 import functools
+import logging
 import time
 from typing import Callable
+
+logger = logging.getLogger("recipescli")
 
 
 def log_calls(func: Callable) -> Callable:
     @functools.wraps(func)
     def w(*args, **kwargs):
-        print(f"[LOG] {func.__name__}({args}, {kwargs})")
+        logger.debug(f"Вызов {func.__name__}(args={args}, kwargs={kwargs})")
         r = func(*args, **kwargs)
-        print(f"[LOG] {func.__name__} -> {r}")
+        logger.debug(f"{func.__name__} -> {r}")
         return r
     return w
 
@@ -28,11 +31,12 @@ def retry(max_attempts: int = 3, delay: float = 0.0) -> Callable:
         @functools.wraps(func)
         def w(*args, **kwargs):
             last = None
-            for _ in range(max_attempts):
+            for attempt in range(max_attempts):
                 try:
                     return func(*args, **kwargs)
                 except Exception as e:
                     last = e
+                    logger.warning(f"Попытка {attempt + 1}/{max_attempts} не удалась: {e}")
                     if delay:
                         time.sleep(delay)
             raise last
