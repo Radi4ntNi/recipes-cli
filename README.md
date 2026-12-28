@@ -32,5 +32,18 @@ python main.py -i data/input.txt --mode stats
 - `analyze` — через `Analyzer` (ЛР8, задание 3)
 - `stats` — статистика (кол-во, уникальные, min/max/avg длина)
 
+## Логирование
+
+Логи пишутся одновременно в консоль и в файл `data/app.log` (режим добавления `a`).
+
+- Уровни: `DEBUG`, `INFO`, `WARNING`, `ERROR`
+- Без `-v` — в консоли видны `INFO`, `WARNING`, `ERROR`
+- С `-v` — в консоли видны все сообщения, включая `DEBUG`
+- В файл `data/app.log` пишется всё (уровень `DEBUG`)
+
+Пример:
+```bash
+python main.py -i data/input.txt --mode process -v
+
 ## Репозиторий
 https://github.com/Radi4ntNi/recipes-cli

@@ -7,3 +7,7 @@ data/app.log
 .pytest_cache/
 
 .vscode/
+
+*.prof
+*.out
+
